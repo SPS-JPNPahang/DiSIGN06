@@ -1,5 +1,5 @@
 /**
- * DSiGN - Mod Penyelenggaraan (frontend sahaja)
+ * DSiGN06 - Mod Penyelenggaraan (frontend sahaja)
  * Laman ditutup sehingga BUKA_SEMULA, kemudian dibuka secara automatik.
  */
 (function () {
