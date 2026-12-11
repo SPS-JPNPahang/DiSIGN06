@@ -1,122 +1,126 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <script src="js/maintenance.js"></script>
+<script src="js/maintenance.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DSweb – Pengarah</title>
+  <title>DiSIGN – Pengarah</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gray-50">
+<body class="ds-theme">
 
 <!-- Login Screen -->
-<div id="loginScreen" class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-  <!-- Background Pattern (optional) -->
-  <div class="absolute inset-0 opacity-10">
-    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
-  </div>
-  
-  <!-- Login Card -->
-  <div class="relative z-10 bg-white p-8 rounded-2xl shadow-2xl max-w-md w-full">
-    <!-- Header with Banner -->
-    <div class="text-center mb-8">
-      <div class="mb-6 bg-gradient-to-r from-blue-900 to-blue-700 p-4 rounded-xl -mx-8 -mt-8 mb-6">
-        <img src="assets/DSweb.jpg" alt="DSweb" class="w-full max-w-xs mx-auto rounded-lg shadow-lg">
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+    <!-- Kiri: jenama -->
+    <div class="flex flex-col gap-6">
+      <div class="ds-brand">
+        <div class="ds-brand-icon">
+          <svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+        </div>
+        <div>
+          <div>DiGITAL <span>Signature</span></div>
+          <div class="ds-muted" style="font-family:var(--ds-sans);font-size:0.65rem;letter-spacing:2px;margin-top:2px;">PORTAL PENGARAH</div>
+        </div>
       </div>
-      <h1 class="text-2xl font-bold text-gray-800 mb-2">Dashboard Tuan Pengarah</h1>
-      <div class="mt-3 h-1 w-20 bg-blue-900 mx-auto rounded-full"></div>
+      <h1 class="ds-h1">Dashboard <span class="ds-acc-text ds-italic">Dato' Pengarah</span></h1>
+      <img src="assets/DSweb.jpg" alt="DiSIGN" class="ds-banner" style="max-height:260px;">
     </div>
-    
-    <!-- Login Form -->
-    <div class="space-y-5">
-      <div>
-        <label class="block text-sm font-semibold mb-2 text-gray-700">
-          <span class="flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-            </svg>
-            Email
-          </span>
-        </label>
-        <input 
-          type="email" 
-          id="loginEmail" 
-          placeholder="pengarah@jpnpahang.gov.my" 
-          class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition-all"
-        >
+
+    <!-- Kanan: borang log masuk -->
+    <div class="ds-card ds-float">
+      <div class="ds-title-row">
+        <div class="ds-icon-box"><svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+        <h2 class="ds-h2">Log Masuk</h2>
       </div>
-      
-      <div>
-        <label class="block text-sm font-semibold mb-2 text-gray-700">
-          <span class="flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-            Password
-          </span>
-        </label>
-        <input 
-          type="password" 
-          id="loginPassword" 
-          placeholder="••••••••" 
-          class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition-all"
+
+      <div class="space-y-5">
+        <div>
+          <label class="ds-label">Email</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            placeholder="pengarah@jpnpahang.gov.my" 
+            class="ds-input"
+          >
+        </div>
+        
+        <div>
+          <label class="ds-label">Password</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            placeholder="••••••••" 
+            class="ds-input"
+          >
+        </div>
+        
+        <button 
+          onclick="login()" 
+          class="ds-btn ds-btn-primary ds-btn-block"
         >
-      </div>
-      
-      <button 
-        onclick="login()" 
-        class="w-full bg-gradient-to-r from-blue-900 to-blue-700 text-white py-4 rounded-lg font-bold text-lg hover:from-blue-800 hover:to-blue-600 transform hover:scale-[1.02] transition-all shadow-lg hover:shadow-xl"
-      >
-        <span class="flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-          </svg>
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"></path><path d="M10 16l4-4-4-4"></path><path d="M14 12H3"></path></svg>
           Log Masuk
-        </span>
-      </button>
+        </button>
+      </div>
+      
+      <!-- Footer Link -->
+      <div class="mt-8 text-center pt-6" style="border-top:1px solid var(--ds-line);">
+        <a href="index.html" class="ds-muted flex items-center justify-center gap-2" style="font-size:0.85rem;">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+          Kembali ke halaman utama
+        </a>
+      </div>
     </div>
-    
-    <!-- Footer Link -->
-    <div class="mt-8 text-center pt-6 border-t border-gray-200">
-      <a href="index.html" class="text-sm text-gray-600 hover:text-blue-900 transition-smooth flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Kembali ke halaman utama
-      </a>
-    </div>
+
   </div>
 </div>
 
 <!-- Dashboard Screen -->
-<div id="dashboardScreen" class="hidden min-h-screen bg-gray-50">
+<div id="dashboardScreen" class="hidden min-h-screen">
   
-  <!-- Header (EXACTLY same as index.html) -->
-  <div class="header-container">
-    <img src="assets/DSweb.jpg" alt="DSweb JPN Pahang" class="header-banner">
-    <div class="header-title">
-      <h1>Dashboard Tuan Pengarah</h1>
-    </div>
-  </div>
-  
-  <!-- Content -->
-  <div class="container mx-auto p-4">
-    <!-- Top bar with title and logout -->
-    <div class="flex justify-between items-center mb-6">
-      <h2 class="text-xl font-bold text-gray-800">📋 Permohonan Pending</h2>
-      
+  <!-- Header -->
+  <nav class="ds-nav">
+    <div class="container mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="ds-brand">
+        <div class="ds-brand-icon">
+          <svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+        </div>
+        <div>
+          <div>DiGITAL <span>Signature</span></div>
+          <div class="ds-muted" style="font-family:var(--ds-sans);font-size:0.65rem;letter-spacing:2px;margin-top:2px;">PORTAL PENGARAH</div>
+        </div>
+      </div>
       <div class="flex items-center gap-4">
-        <span class="text-sm text-gray-600" id="currentDate">-</span>
+        <span class="ds-muted flex items-center gap-2" style="font-size:0.85rem;">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+          <span id="currentDate">-</span>
+        </span>
         <button 
           onclick="logout()" 
-          class="text-sm text-blue-900 font-semibold hover:text-blue-700 transition-smooth underline"
+          class="ds-btn ds-btn-secondary ds-btn-sm"
         >
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h11"></path></svg>
           Log Keluar
         </button>
       </div>
+    </div>
+  </nav>
+  
+  <!-- Content -->
+  <div class="container mx-auto px-6 py-8">
+    <h1 class="ds-h1" style="font-size:2.2rem !important;margin-bottom:1.75rem;">Dashboard <span class="ds-acc-text ds-italic">Dato' Pengarah</span></h1>
+
+    <div class="ds-title-row">
+      <span class="ds-acc-text"><svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg></span>
+      <h2 class="ds-h3">Permohonan Pending</h2>
     </div>
     
     <!-- Requests list -->
@@ -125,38 +129,43 @@
 </div>
 
 <!-- PDF Viewer Screen -->
-<div id="viewerScreen" class="hidden min-h-screen bg-gray-100">
+<div id="viewerScreen" class="hidden min-h-screen">
   <!-- Header -->
-  <div class="bg-gray-800 text-white p-4 shadow-lg">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <button onclick="backToDashboard()" class="text-sm underline hover:text-gray-200 transition-smooth">
-        ← Kembali
+  <div class="ds-nav" style="background:rgba(28,10,18,0.82);padding:0.75rem 1.5rem;">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
+      <button onclick="backToDashboard()" class="ds-btn ds-btn-secondary ds-btn-sm">
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+        Kembali
       </button>
-      <span id="viewerTitle" class="font-bold"></span>
-      <span id="pageInfo" class="text-sm">Page 1 of 1</span>
+      <span id="viewerTitle" class="ds-h3" style="font-size:1.2rem !important;"></span>
+      <span id="pageInfo" class="ds-muted" style="font-size:0.85rem;">Page 1 of 1</span>
     </div>
   </div>
   
   <div class="max-w-7xl mx-auto p-4">
     
     <!-- Zoom Controls -->
-   <div class="bg-white rounded-lg shadow-soft p-2 mb-3 flex items-center justify-between flex-wrap gap-2">
+    <div class="ds-toolbar mb-3 justify-between flex-wrap">
       <div class="flex items-center gap-2">
-        <button onclick="zoomOut()" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300 transition-smooth btn text-sm font-semibold">
-          − Zoom Out
+        <button onclick="zoomOut()" class="ds-btn ds-btn-secondary ds-btn-sm">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5M8 11h6"></path></svg>
+          Zoom Out
         </button>
-        <span id="zoomLevel" class="font-semibold text-gray-700">100%</span>
-        <button onclick="zoomIn()" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300 transition-smooth btn text-sm font-semibold">
-          + Zoom In
+        <span id="zoomLevel" class="font-semibold" style="min-width:3.5rem;text-align:center;">100%</span>
+        <button onclick="zoomIn()" class="ds-btn ds-btn-secondary ds-btn-sm">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"></path></svg>
+          Zoom In
         </button>
       </div>
       
       <div class="flex items-center gap-2">
-        <button onclick="previousPage()" id="prevPageBtn" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300 transition-smooth btn text-sm font-semibold">
-          ← Previous
+        <button onclick="previousPage()" id="prevPageBtn" class="ds-btn ds-btn-secondary ds-btn-sm">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+          Previous
         </button>
-        <button onclick="nextPage()" id="nextPageBtn" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300 transition-smooth btn text-sm font-semibold">
-          Next →
+        <button onclick="nextPage()" id="nextPageBtn" class="ds-btn ds-btn-secondary ds-btn-sm">
+          Next
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </button>
       </div>
     </div>
@@ -169,59 +178,67 @@
     </div>
     
 <!-- Action Buttons -->
-<div id="viewerActionButtons" class="flex gap-3 flex-wrap">
+<div id="viewerActionButtons" class="flex gap-3 flex-wrap ds-actionbar">
   <!-- MARK LOCATION button (initial state) -->
   <button 
     id="markLocationBtn"
     onclick="enterMarkingMode()" 
-    class="flex-1 min-w-[200px] bg-blue-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-smooth btn"
+    class="flex-1 min-w-[200px] ds-btn ds-btn-primary"
   >
-    📍 TANDAKAN TEMPAT
+    <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+    TANDAKAN TEMPAT
   </button>
   
   <!-- SIGN button (initially hidden, shown after marker placed) -->
   <button 
     id="signBtn"
     onclick="showSignaturePad()" 
-    class="hidden flex-1 min-w-[200px] bg-green-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-green-700 transition-smooth btn"
+    class="hidden flex-1 min-w-[200px] ds-btn ds-btn-primary"
   >
-    ✏️ TANDATANGAN
+    <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+    TANDATANGAN
   </button>
   
   <!-- CANCEL MARKING button (shown during marking mode) -->
   <button 
     id="cancelMarkBtn"
     onclick="cancelMarkingMode()" 
-    class="hidden flex-1 min-w-[150px] bg-gray-500 text-white py-4 rounded-lg font-bold text-lg hover:bg-gray-600 transition-smooth btn"
+    class="hidden flex-1 min-w-[150px] ds-btn ds-btn-secondary"
   >
-    ❌ BATAL
+    <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    BATAL
   </button>
   
   <!-- CHANGE POSITION button (shown after marker placed) -->
   <button 
     id="changePositionBtn"
     onclick="enterMarkingMode()" 
-    class="hidden flex-1 min-w-[150px] bg-blue-500 text-white py-4 rounded-lg font-bold text-lg hover:bg-blue-600 transition-smooth btn"
+    class="hidden flex-1 min-w-[150px] ds-btn ds-btn-secondary"
   >
-    🔄 UBAH POSISI
+    <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>
+    UBAH POSISI
   </button>
   
   <!-- REJECT button (always visible) -->
   <button 
     id="rejectBtn" 
     onclick="rejectRequest()" 
-    class="flex-1 min-w-[150px] bg-red-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-red-700 transition-smooth"
+    class="flex-1 min-w-[150px] ds-btn ds-btn-danger"
   >
-    ✗ TOLAK
+    <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    TOLAK
   </button>
 </div>
   </div>
 </div>
 
 <!-- Signature Pad Overlay -->
-<div id="signatureOverlay" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-lg p-6 max-w-2xl w-full">
-    <h3 class="text-lg font-bold mb-4 text-gray-800">Tandatangan Anda</h3>
+<div id="signatureOverlay" class="hidden fixed inset-0 ds-backdrop flex items-center justify-center p-4 z-50">
+  <div class="ds-modal p-6 max-w-2xl w-full">
+    <div class="ds-title-row">
+      <div class="ds-icon-box"><svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg></div>
+      <h3 class="ds-h3">Tandatangan Anda</h3>
+    </div>
     
     <canvas 
       id="signatureCanvas" 
@@ -233,20 +250,23 @@
     <div class="flex gap-3 mt-4 flex-wrap">
       <button 
         onclick="clearSignature()" 
-        class="flex-1 min-w-[120px] bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-smooth btn"
+        class="flex-1 min-w-[120px] ds-btn ds-btn-secondary"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
         Kosongkan
       </button>
       <button 
         onclick="closeSignaturePad()" 
-        class="flex-1 min-w-[120px] bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-smooth btn"
+        class="flex-1 min-w-[120px] ds-btn ds-btn-secondary"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         Batal
       </button>
       <button 
         onclick="applySignature()" 
-        class="flex-1 min-w-[120px] bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-smooth btn"
+        class="flex-1 min-w-[120px] ds-btn ds-btn-primary"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
         Gunakan Tandatangan
       </button>
     </div>
@@ -254,13 +274,16 @@
 </div>
 
 <!-- Preview Confirmation Overlay -->
-<div id="previewOverlay" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-lg p-6 max-w-4xl w-full max-h-[90vh] overflow-auto">
-    <h3 class="text-lg font-bold mb-4 text-gray-800">Preview: Tandatangan pada Dokumen</h3>
+<div id="previewOverlay" class="hidden fixed inset-0 ds-backdrop flex items-center justify-center p-4 z-50">
+  <div class="ds-modal p-6 max-w-4xl w-full max-h-[90vh] overflow-auto">
+    <div class="ds-title-row">
+      <div class="ds-icon-box"><svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+      <h3 class="ds-h3">Preview: Tandatangan pada Dokumen</h3>
+    </div>
     
-    <div class="mb-4 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
-      <p class="text-sm text-gray-700"><strong>Halaman:</strong> <span id="previewPageNum"></span></p>
-      <p class="text-sm text-gray-600 mt-1">Tandatangan akan diletakkan seperti dalam preview di bawah</p>
+    <div class="ds-card-soft mb-4">
+      <p style="font-size:0.9rem;"><strong class="ds-acc-text">Halaman:</strong> <span id="previewPageNum"></span></p>
+      <p class="ds-muted mt-1" style="font-size:0.85rem;">Tandatangan akan diletakkan seperti dalam preview di bawah</p>
     </div>
     
     <div class="border rounded bg-gray-100 p-4 mb-4 overflow-auto">
@@ -270,52 +293,60 @@
     <div class="flex gap-3 flex-wrap">
       <button 
         onclick="cancelPreview()" 
-        class="flex-1 min-w-[150px] bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-smooth btn"
+        class="flex-1 min-w-[150px] ds-btn ds-btn-secondary"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         Batal
       </button>
       <button 
         onclick="editSignaturePosition()" 
-        class="flex-1 min-w-[150px] bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-smooth btn"
+        class="flex-1 min-w-[150px] ds-btn ds-btn-secondary"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>
         Ubah Posisi
       </button>
       <button 
         onclick="confirmAndSign()" 
-        class="flex-1 min-w-[150px] bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-smooth btn"
+        class="flex-1 min-w-[150px] ds-btn ds-btn-primary"
       >
-        ✓ YA, SAHKAN & SIMPAN
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        YA, SAHKAN &amp; SIMPAN
       </button>
     </div>
   </div>
 </div>
 
 <!-- Reject Reason Modal -->
-<div id="rejectModal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-lg p-6 max-w-lg w-full">
-    <h3 class="text-lg font-bold mb-4 text-gray-800">Sebab Tolakan</h3>
+<div id="rejectModal" class="hidden fixed inset-0 ds-backdrop flex items-center justify-center p-4 z-50">
+  <div class="ds-modal p-6 max-w-lg w-full">
+    <div class="ds-title-row">
+      <div class="ds-icon-box" style="border-color:var(--ds-bad);color:var(--ds-bad);"><svg class="ds-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div>
+      <h3 class="ds-h3">Sebab Tolakan</h3>
+    </div>
     
     <div class="mb-4">
-      <label class="block text-sm font-semibold mb-2 text-gray-700">Nyatakan sebab tolakan (wajib):</label>
+      <label class="ds-label">Nyatakan sebab tolakan (wajib): <span class="ds-req">*</span></label>
       <textarea 
         id="rejectReason" 
         rows="4"
         placeholder="Contoh: Dokumen tidak lengkap, maklumat tidak mencukupi, dll."
-        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+        class="ds-input"
       ></textarea>
     </div>
     
     <div class="flex gap-3">
       <button 
         onclick="cancelReject()" 
-        class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-smooth btn"
+        class="flex-1 ds-btn ds-btn-secondary"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>
         Batal
       </button>
       <button 
         onclick="confirmReject()" 
-        class="flex-1 bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-smooth btn"
+        class="flex-1 ds-btn ds-btn-danger"
       >
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         Tolak Permohonan
       </button>
     </div>
@@ -323,11 +354,11 @@
 </div>
 
 <!-- Loading Overlay -->
-<div id="loadingOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-  <div class="bg-white p-6 rounded-lg shadow-xl">
+<div id="loadingOverlay" class="hidden fixed inset-0 ds-backdrop flex items-center justify-center z-50">
+  <div class="ds-modal p-8">
     <div class="text-center">
       <div class="loading-spinner mx-auto mb-4"></div>
-      <p id="loadingText" class="text-gray-700 font-semibold">Memproses...</p>
+      <p id="loadingText" class="font-semibold">Memproses...</p>
     </div>
   </div>
 </div>
@@ -343,7 +374,7 @@
 
 </script>
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer ds-footer">
       <div class="footer-content">
         <p class="copyright">© 2026 Jabatan Pendidikan Negeri Pahang</p>
         <p class="tagline">Sistem Permohonan Tandatangan Digital </p>
