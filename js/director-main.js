@@ -75,16 +75,17 @@ async function login() {
 function logout() {
   // Show confirmation modal
   const modal = document.createElement('div');
-  modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50';
+  modal.className = 'fixed inset-0 ds-backdrop flex items-center justify-center p-4 z-50';
   modal.innerHTML = `
-    <div class="bg-white rounded-lg p-6 max-w-sm w-full">
-      <h3 class="text-lg font-bold mb-4 text-gray-800">Log Keluar?</h3>
-      <p class="text-gray-600 mb-6">Adakah anda pasti ingin log keluar?</p>
+    <div class="ds-modal p-6 max-w-sm w-full">
+      <h3 class="ds-h3 mb-3">Log Keluar?</h3>
+      <p class="ds-muted mb-6">Adakah anda pasti ingin log keluar?</p>
       <div class="flex gap-3">
-        <button onclick="this.closest('.fixed').remove()" class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-smooth btn">
+        <button onclick="this.closest('.fixed').remove()" class="flex-1 ds-btn ds-btn-secondary">
           Batal
         </button>
-        <button onclick="confirmLogout()" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-smooth btn">
+        <button onclick="confirmLogout()" class="flex-1 ds-btn ds-btn-danger">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h11"></path></svg>
           Ya, Log Keluar
         </button>
       </div>
@@ -154,39 +155,36 @@ function renderRequestsList() {
   
   if (currentRequests.length === 0) {
     container.innerHTML = `
-      <div class="text-center py-12 text-gray-500">
-        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <p class="text-lg font-semibold">Tiada permohonan pending</p>
-        <p class="text-sm mt-2">Semua permohonan telah diproses</p>
+      <div class="ds-card-soft text-center py-12">
+        <svg class="mx-auto mb-4 ds-acc-text" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 14l2 2 4-4"></path></svg>
+        <p class="ds-h3">Tiada permohonan pending</p>
+        <p class="ds-muted mt-2" style="font-size:0.9rem;">Semua permohonan telah diproses</p>
       </div>
     `;
     return;
   }
   
   container.innerHTML = currentRequests.map(req => `
-    <div class="bg-white rounded-lg shadow-soft p-4 hover:shadow-lg transition-smooth cursor-pointer"
+    <div class="ds-row cursor-pointer"
          onclick="viewRequest('${req.requestId}')">
-      <div class="flex justify-between items-start mb-3">
+      <div class="flex justify-between items-start gap-3 mb-3">
         <div>
-          <p class="font-bold text-lg text-gray-800">${req.requestId}</p>
-          <p class="text-sm text-gray-500">${req.tarikhMohon}</p>
+          <p class="ds-h3" style="font-size:1.2rem !important;">${req.requestId}</p>
+          <p class="ds-muted ds-small">${req.tarikhMohon}</p>
         </div>
-        <span class="bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full font-semibold">
-          PENDING
-        </span>
+        <span class="ds-badge ds-badge-pending">PENDING</span>
       </div>
       
-      <div class="space-y-1 text-sm">
-        <p class="text-gray-700"><strong>Pemohon:</strong> ${req.namaPemohon}</p>
-        <p class="text-gray-700"><strong>Sektor:</strong> ${req.sektor}</p>
-        <p class="text-gray-600"><strong>Tajuk:</strong> ${req.tajukSurat}</p>
-        <p class="text-sm text-gray-600 mb-3"><strong>Perihal:</strong> ${req.perihal || '-'}</p>
+      <div class="space-y-1" style="font-size:0.9rem;">
+        <p><span class="ds-muted">Pemohon:</span> ${req.namaPemohon}</p>
+        <p><span class="ds-muted">Sektor:</span> ${req.sektor}</p>
+        <p><span class="ds-muted">Tajuk:</span> ${req.tajukSurat}</p>
+        <p class="mb-3"><span class="ds-muted">Perihal:</span> ${req.perihal || '-'}</p>
       </div>
       
-      <button class="mt-3 w-full bg-blue-900 text-white py-2 rounded-lg font-semibold hover:bg-blue-800 transition-smooth">
-        Lihat & Tandatangan →
+      <button class="mt-3 ds-btn ds-btn-primary ds-btn-block ds-btn-sm">
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        Lihat &amp; Tandatangan
       </button>
     </div>
   `).join('');
@@ -216,8 +214,8 @@ function updateButtonsAfterSignature() {
     confirmBtn = document.createElement('button');
     confirmBtn.id = 'confirmSignBtn';
     confirmBtn.className =
-      'flex-1 bg-green-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-green-700 transition-smooth';
-    confirmBtn.textContent = '✓ SAHKAN & SIMPAN';
+      'flex-1 ds-btn ds-btn-primary';
+    confirmBtn.innerHTML = '<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg> SAHKAN &amp; SIMPAN';
     confirmBtn.onclick = showPreviewBeforeConfirm;
 
     document.getElementById('viewerActionButtons')?.appendChild(confirmBtn);
@@ -255,16 +253,17 @@ function cancelSignature() {
   // Show confirmation modal
   const modal = document.createElement('div');
   modal.id = 'cancelSignModal'; // ← TAMBAH ID SPECIFIC
-  modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50';
+  modal.className = 'fixed inset-0 ds-backdrop flex items-center justify-center p-4 z-50';
   modal.innerHTML = `
-    <div class="bg-white rounded-lg p-6 max-w-sm w-full">
-      <h3 class="text-lg font-bold mb-4 text-gray-800">Batal Tandatangan?</h3>
-      <p class="text-gray-600 mb-6">Buang tandatangan dan mula semula?</p>
+    <div class="ds-modal p-6 max-w-sm w-full">
+      <h3 class="ds-h3 mb-3">Batal Tandatangan?</h3>
+      <p class="ds-muted mb-6">Buang tandatangan dan mula semula?</p>
       <div class="flex gap-3">
-        <button onclick="document.getElementById('cancelSignModal').remove()" class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-smooth btn">
+        <button onclick="document.getElementById('cancelSignModal').remove()" class="flex-1 ds-btn ds-btn-secondary">
           Tidak
         </button>
-        <button onclick="confirmCancelSignature()" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-smooth btn">
+        <button onclick="confirmCancelSignature()" class="flex-1 ds-btn ds-btn-danger">
+          <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
           Ya, Buang
         </button>
       </div>
@@ -391,8 +390,8 @@ window.addEventListener('DOMContentLoaded', () => {
     const previewBtn = document.createElement('button');
     previewBtn.id = 'previewBtn';
     previewBtn.className =
-      'hidden flex-1 bg-blue-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-smooth';
-    previewBtn.textContent = '👁️ PREVIEW';
+      'hidden flex-1 ds-btn ds-btn-secondary';
+    previewBtn.innerHTML = '<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg> PREVIEW';
     previewBtn.onclick = showPreviewBeforeConfirm;
 
     actionButtons.insertBefore(previewBtn, actionButtons.children[0]);
@@ -403,8 +402,8 @@ window.addEventListener('DOMContentLoaded', () => {
     const cancelBtn = document.createElement('button');
     cancelBtn.id = 'cancelSignBtn';
     cancelBtn.className =
-      'hidden flex-1 bg-gray-500 text-white py-4 rounded-lg font-bold text-lg hover:bg-gray-600 transition-smooth';
-    cancelBtn.textContent = '🔄 BATAL TANDATANGAN';
+      'hidden flex-1 ds-btn ds-btn-secondary';
+    cancelBtn.innerHTML = '<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg> BATAL TANDATANGAN';
     cancelBtn.onclick = cancelSignature;
 
     actionButtons.appendChild(cancelBtn);
