@@ -787,3 +787,404 @@ body > * {
   display: none;
 }
 
+
+
+/* =====================================================
+   TEMA C – TENUN MAROON (DiSIGN 2027)
+   Kelas baharu: ds-*. Kawasan PDF & tandatangan TIDAK disentuh.
+   ===================================================== */
+:root {
+  --ds-bg: #1C0A12;
+  --ds-wine: #7A1F3D;
+  --ds-plum: #3A1022;
+  --ds-acc: #E8B4A0;
+  --ds-acc-dark: #9C5F4C;
+  --ds-on-acc: #1C0A12;
+  --ds-txt: #FBEFF3;
+  --ds-mut: #E0C3CD;
+  --ds-glass: rgba(255, 255, 255, 0.06);
+  --ds-line: rgba(232, 180, 160, 0.38);
+  --ds-ok: #9FE3B9;
+  --ds-bad: #FFB0B0;
+  --ds-serif: 'DM Serif Display', Georgia, serif;
+  --ds-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* --- Latar --- */
+body.ds-theme {
+  background-color: var(--ds-bg);
+  background-image:
+    radial-gradient(circle at 92% 6%, rgba(122, 31, 61, 0.55) 0, rgba(122, 31, 61, 0) 420px),
+    radial-gradient(circle at 4% 100%, rgba(58, 16, 34, 0.9) 0, rgba(58, 16, 34, 0) 460px);
+  background-attachment: fixed;
+  color: var(--ds-txt);
+  font-family: var(--ds-sans);
+}
+body.ds-theme::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  pointer-events: none;
+  z-index: 0;
+  border-right: 1px solid rgba(232, 180, 160, 0.5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='28'%3E%3Cpath d='M11 2L20 14L11 26L2 14Z' fill='none' stroke='%23E8B4A0' stroke-width='1.2'/%3E%3Cpath d='M11 9L15 14L11 19L7 14Z' fill='%23E8B4A0'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+}
+@media (max-width: 640px) {
+  body.ds-theme::before { width: 10px; background-size: 10px 13px; }
+}
+
+/* --- Tipografi --- */
+.ds-theme .ds-h1 {
+  font-family: var(--ds-serif);
+  font-weight: 400;
+  font-size: 2.6rem !important;
+  line-height: 1.12;
+  color: var(--ds-txt);
+  margin: 0;
+}
+.ds-theme .ds-h2 {
+  font-family: var(--ds-serif);
+  font-weight: 400;
+  font-size: 1.75rem !important;
+  color: var(--ds-txt);
+  margin: 0;
+}
+.ds-theme .ds-h3 {
+  font-family: var(--ds-serif);
+  font-weight: 400;
+  font-size: 1.35rem !important;
+  color: var(--ds-txt);
+  margin: 0;
+}
+.ds-theme .ds-acc-text { color: var(--ds-acc); }
+.ds-theme .ds-italic { font-style: italic; }
+.ds-theme .ds-muted { color: var(--ds-mut); }
+.ds-theme .ds-small { font-size: 0.8rem; }
+.ds-theme .ds-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ds-mut);
+  margin-bottom: 0.5rem;
+}
+.ds-theme .ds-label .ds-req { color: var(--ds-acc); }
+
+/* --- Navigasi --- */
+.ds-theme .ds-nav {
+  background: rgba(28, 10, 18, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-txt);
+}
+.ds-theme .ds-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--ds-serif);
+  font-size: 1.35rem;
+  color: var(--ds-txt);
+  letter-spacing: 0;
+}
+.ds-theme .ds-brand span { color: var(--ds-acc); opacity: 1; font-weight: 400; }
+.ds-theme .ds-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-glass);
+  color: var(--ds-acc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ds-theme .ds-navlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem !important;
+  border-radius: 10px;
+  color: var(--ds-mut);
+  font-weight: 500;
+  background: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ds-theme .ds-navlink:hover { color: var(--ds-txt); background: var(--ds-glass); }
+.ds-theme .ds-dropdown {
+  background: #2A0F1B !important;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+}
+.ds-theme .ds-dropdown .nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ds-txt);
+  background: transparent;
+}
+.ds-theme .ds-dropdown .nav-dropdown-item:hover { background: rgba(232, 180, 160, 0.14); color: var(--ds-acc); }
+
+/* --- Jalur notis dalaman --- */
+.ds-theme .notice-bar {
+  background: rgba(232, 180, 160, 0.14);
+  color: var(--ds-txt);
+  border-bottom: 1px solid var(--ds-line);
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ds-theme .notice-bar strong { color: var(--ds-acc); }
+
+/* --- Kad kaca --- */
+.ds-theme .ds-card {
+  background: var(--ds-glass) !important;
+  border: 1px solid var(--ds-line);
+  border-radius: 20px !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4) !important;
+  color: var(--ds-txt);
+  padding: 2rem !important;
+}
+.ds-theme .ds-card-soft {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+.ds-theme .ds-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.ds-theme .ds-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ds-acc);
+  color: var(--ds-acc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ds-theme .ds-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.ds-theme .ds-icon-lg { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* --- Butang --- */
+.ds-theme .ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem !important;
+  border-radius: 14px !important;
+  font-family: var(--ds-sans);
+  font-size: 0.95rem !important;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+}
+.ds-theme .ds-btn:hover { transform: translateY(-3px) !important; }
+.ds-theme .ds-btn:active { transform: translateY(3px) !important; box-shadow: none !important; }
+.ds-theme .ds-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+.ds-theme .ds-btn-primary {
+  background: var(--ds-acc) !important;
+  color: var(--ds-on-acc) !important;
+  border: none;
+  box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 3px var(--ds-acc), 0 12px 24px rgba(0, 0, 0, 0.5) !important;
+}
+.ds-theme .ds-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 3px var(--ds-acc), 0 16px 30px rgba(0, 0, 0, 0.55) !important;
+}
+.ds-theme .ds-btn-secondary {
+  background: var(--ds-glass) !important;
+  color: var(--ds-txt) !important;
+  border: 1px solid var(--ds-line) !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4) !important;
+}
+.ds-theme .ds-btn-secondary:hover { background: rgba(255, 255, 255, 0.1) !important; }
+.ds-theme .ds-btn-danger {
+  background: var(--ds-bad) !important;
+  color: #3A0A14 !important;
+  border: none;
+  box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 3px var(--ds-bad), 0 12px 24px rgba(0, 0, 0, 0.5) !important;
+}
+.ds-theme .ds-btn-block { width: 100%; }
+.ds-theme .ds-btn-sm { padding: 0.55rem 1rem !important; font-size: 0.85rem !important; border-radius: 12px !important; }
+
+/* --- Borang --- */
+.ds-theme .ds-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.85rem 1rem !important;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ds-line);
+  color: var(--ds-txt);
+  font-family: var(--ds-sans);
+  font-size: 0.95rem !important;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ds-theme .ds-input::placeholder { color: #B9949F; }
+.ds-theme .ds-input:focus {
+  border-color: var(--ds-acc);
+  box-shadow: 0 0 0 3px rgba(232, 180, 160, 0.25);
+}
+.ds-theme select.ds-input option { background: #2A0F1B; color: var(--ds-txt); }
+.ds-theme .ds-hint { font-size: 0.78rem; color: var(--ds-mut); margin-top: 0.4rem; }
+.ds-theme .ds-file {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.25rem !important;
+  border-radius: 14px;
+  border: 1.5px dashed var(--ds-acc);
+  background: rgba(232, 180, 160, 0.07);
+  color: var(--ds-txt);
+  font-family: var(--ds-sans);
+  cursor: pointer;
+}
+.ds-theme .ds-file::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--ds-acc);
+  color: var(--ds-on-acc);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- Senarai bernombor & semak --- */
+.ds-theme .ds-list { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.ds-theme .ds-list li { display: flex; align-items: center; gap: 0.75rem; color: var(--ds-txt); }
+.ds-theme .ds-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ds-acc);
+  color: var(--ds-on-acc);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ds-theme .ds-yes { color: var(--ds-ok); }
+.ds-theme .ds-no { color: var(--ds-bad); }
+
+/* --- Label status --- */
+.ds-theme .ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.ds-theme .ds-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dsPulse 1.6s ease-in-out infinite;
+}
+.ds-theme .ds-badge-pending { background: rgba(232, 180, 160, 0.16); color: var(--ds-acc); }
+.ds-theme .ds-badge-signed { background: rgba(126, 217, 160, 0.16); color: var(--ds-ok); }
+.ds-theme .ds-badge-rejected { background: rgba(255, 140, 140, 0.16); color: var(--ds-bad); }
+
+/* --- Gambar banner --- */
+.ds-theme .ds-banner {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--ds-line);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Modal & popup --- */
+.ds-theme .ds-backdrop { background: rgba(10, 3, 7, 0.72) !important; }
+.ds-theme .ds-modal {
+  background: #2A0F1B !important;
+  border: 1px solid var(--ds-line);
+  border-radius: 22px !important;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6) !important;
+  color: var(--ds-txt);
+}
+.ds-theme .ds-modal a { color: var(--ds-acc); }
+.ds-theme .ds-float { animation: dsFloat 7s ease-in-out infinite; }
+
+/* --- Baris senarai permohonan (Pengarah) --- */
+.ds-theme .ds-row {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  color: var(--ds-txt);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.ds-theme .ds-row:hover { background: rgba(232, 180, 160, 0.08); transform: translateY(-2px); }
+.ds-theme .ds-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ds-acc);
+  animation: dsPulse 1.6s ease-in-out infinite;
+}
+
+/* --- Bar alat paparan & bar tindakan --- */
+.ds-theme .ds-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border-radius: 14px;
+  background: var(--ds-glass);
+  border: 1px solid var(--ds-line);
+  color: var(--ds-txt);
+}
+.ds-theme .ds-actionbar {
+  background: rgba(28, 10, 18, 0.82);
+  border: 1px solid var(--ds-line);
+  border-radius: 20px;
+  padding: 0.75rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* --- Pemuat & toast --- */
+.ds-theme .loading-spinner { border-color: rgba(232, 180, 160, 0.25); border-top-color: var(--ds-acc); }
+.ds-theme .custom-toast { border-radius: 14px; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); }
+
+/* --- Footer --- */
+.ds-theme .ds-footer {
+  border-top: 1px solid var(--ds-line);
+  color: var(--ds-mut);
+  font-size: 0.78rem;
+  background: transparent;
+}
+
+/* --- Animasi --- */
+@keyframes dsPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes dsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-theme .ds-float,
+  .ds-theme .ds-badge::before,
+  .ds-theme .ds-dot { animation: none; }
+}
