@@ -8,6 +8,37 @@ let currentRequests = [];
 let currentRequest = null;
 
 // ============================================
+// SESI PENGARAH: lekat token pada setiap panggilan backend
+// (termasuk panggilan dari director-pdf.js, tanpa mengubah fail itu)
+// ============================================
+(function () {
+  const fetchAsal = window.fetch.bind(window);
+  window.fetch = async function (url, opsyen) {
+    const keBackend = (typeof CONFIG !== 'undefined' && url === CONFIG.ENDPOINT);
+    if (keBackend && opsyen && typeof opsyen.body === 'string') {
+      try {
+        const data = JSON.parse(opsyen.body);
+        if (data.action !== 'verify') {
+          data.token = sessionStorage.getItem('directorToken') || '';
+          opsyen = Object.assign({}, opsyen, { body: JSON.stringify(data) });
+        }
+      } catch (e) {}
+    }
+    const res = await fetchAsal(url, opsyen);
+    if (keBackend) {
+      res.clone().json().then(function (r) {
+        if (r && r.sesiTamat) {
+          sessionStorage.clear();
+          Toast.error('Sesi tamat. Sila log masuk semula.');
+          setTimeout(function () { location.reload(); }, 1500);
+        }
+      }).catch(function () {});
+    }
+    return res;
+  };
+})();
+
+// ============================================
 // SCREEN MANAGEMENT
 // ============================================
 function showScreen(screenId) {
@@ -55,6 +86,7 @@ async function login() {
     if (result.ok) {
       sessionStorage.setItem('directorAuth', 'true');
       sessionStorage.setItem('directorEmail', email);
+      sessionStorage.setItem('directorToken', result.token || '');
       
       Toast.success('Login berjaya!');
       
